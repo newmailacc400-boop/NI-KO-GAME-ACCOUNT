@@ -1,0 +1,2 @@
+# NI-KO-GAME-ACCOUNT
+ NI KO GAME ACCOUNT Online Game Shop 
