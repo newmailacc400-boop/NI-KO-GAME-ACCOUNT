@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090e1c">
+<title>NI KO GAME ACCOUNT</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090e1c;color:#f5f5fa;
+ font-family:Arial,sans-serif;padding-bottom:85px
+}
+main{max-width:760px;margin:auto;padding:15px}
+.hero{
+ background:#151d35;border-radius:22px;
+ padding:22px;border:1px solid #29334d
+}
+.brand{font-size:27px;font-weight:bold}
+.brand span{color:#ffb52e}
+.sub{color:#aab4ca;margin-top:8px}
+.pills{display:flex;gap:8px;margin:15px 0}
+.pill{border:1px solid #55c7a0;color:#55c7a0;
+ padding:6px 12px;border-radius:25px;font-size:12px}
+.wallet{
+ border-top:1px solid #35405a;padding-top:15px;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px
+}
+.gold{color:#ffb52e;font-size:27px;font-weight:bold}
+button{cursor:pointer;font-size:15px}
+.goldbtn{
+ background:#ffb52e;color:#17120a;border:0;
+ border-radius:13px;padding:12px 17px;font-weight:bold
+}
+.notice{
+ border:1px solid #c59a51;border-radius:14px;
+ padding:13px;margin:16px 0;color:#ffd17b
+}
+.search,.field{
+ width:100%;padding:14px;border-radius:13px;
+ background:#141b30;border:1px solid #303a55;
+ color:white;font-size:15px;margin:10px 0
+}
+.categories{display:flex;gap:8px;overflow-x:auto;padding:8px 0}
+.cat{
+ white-space:nowrap;background:transparent;color:#abb4c9;
+ border:1px solid #303a55;padding:10px 16px;
+ border-radius:25px
+}
+.cat.active{background:#ffb52e;color:#111;border-color:#ffb52e}
+h3{margin-top:25px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.game{
+ text-align:left;background:#151d35;color:white;
+ border:1px solid #202b45;border-radius:18px;
+ padding:15px;min-height:145px
+}
+.ico{
+ background:#0d1428;color:#ffb52e;
+ width:42px;height:42px;border-radius:12px;
+ display:grid;place-items:center;font-size:22px;
+ margin-bottom:12px
+}
+.game strong{font-size:16px}
+.game small{display:block;color:#aab4ca;margin-top:7px}
+.price{color:#ffb52e;margin-top:10px;font-weight:bold}
+.panel{
+ background:#151d35;border:1px solid #29334d;
+ border-radius:17px;padding:16px;margin-top:15px
+}
+.muted{color:#aab4ca;font-size:13px;line-height:1.7}
+.hidden{display:none!important}
+.nav{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#11182c;border-top:1px solid #303a55;
+ display:flex;justify-content:space-around;
+ padding:10px 0;z-index:5
+}
+.nav button{
+ background:none;border:0;color:#aab4ca;
+ display:flex;flex-direction:column;align-items:center;
+ gap:4px;font-size:12px
+}
+.nav button.active{color:#ffb52e}
+.nav b{font-size:21px}
+.row{
+ display:flex;justify-content:space-between;
+ gap:10px;padding:12px 0;border-bottom:1px solid #303a55
+}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+
+<body>
+<main>
+
+<!-- HOME -->
+<section id="home">
+ <div class="hero">
+  <div class="brand">NI KO <span>GAME ACCOUNT</span></div>
+  <div class="sub">Game Diamond & Digital Top-up — 24/7</div>
+  <div class="sub">အွန်လိုင်းဂိမ်းနှင့် Digital ဝန်ဆောင်မှုများ</div>
+
+  <div class="pills">
+   <span class="pill">ဝန်ဆောင်မှု 24/7</span>
+   <span class="pill" style="color:#ffb52e;border-color:#ffb52e">Free Account</span>
+  </div>
+
+  <div class="wallet">
+   <div>
+    <div class="muted">Wallet လက်ကျန်ငွေ</div>
+    <div class="gold" id="balance">0 MMK</div>
+   </div>
+   <button class="goldbtn" onclick="showTab('wallet')">
+    ငွေဖြည့်မယ်
+   </button>
+  </div>
+ </div>
+
+ <div class="notice">📢 NI KO GAME ACCOUNT မှ ကြိုဆိုပါတယ်။</div>
+
+ <input class="search" id="search"
+ placeholder="⌕ ပစ္စည်း ရှာရန်..."
+ oninput="renderProducts()">
+
+ <div class="categories">
+  <button class="cat active" onclick="setCat('All',this)">အားလုံး</button>
+  <button class="cat" onclick="setCat('Games',this)">Games</button>
+  <button class="cat" onclick="setCat('Social',this)">Social</button>
+  <button class="cat" onclick="setCat('Services',this)">Services</button>
+ </div>
+
+ <h3>ဝန်ဆောင်မှုများ</h3>
+ <div class="grid" id="products"></div>
+</section>
+
+<!-- WALLET -->
+<section id="wallet" class="hidden">
+ <h3>💳 Wallet / ငွေဖြည့်</h3>
+ <div class="panel">
+  <div class="muted">လက်ကျန်ငွေ</div>
+  <div class="gold" id="walletBalance">0 MMK</div>
+
+  <p class="muted">
+   ငွေဖြည့်ပမာဏနှင့် ငွေလွှဲအချက်အလက်များ ဖြည့်ပါ။
+   Admin မှ အတည်ပြုပြီးမှ လက်ကျန်ငွေ ပြောင်းလဲပါမည်။
+  </p>
+
+  <label class="muted">ငွေဖြည့်ပမာဏ (MMK)</label>
+  <input class="field" id="amount" type="number" placeholder="ဥပမာ 5000">
+
+  <label class="muted">ငွေလွှဲသူအမည်</label>
+  <input class="field" id="payer" placeholder="အမည်">
+
+  <label class="muted">Transaction ID</label>
+  <input class="field" id="trx" placeholder="ငွေလွှဲအမှတ်စဉ်">
+
+  <button class="goldbtn" style="width:100%" onclick="topup()">
+   ငွေဖြည့်တောင်းဆိုမယ်
+  </button>
+ </div>
+</section>
+
+<!-- ORDERS -->
+<section id="orders" class="hidden">
+ <h3>📦 Orders / အော်ဒါများ</h3>
+ <div class="panel" id="orderList">အော်ဒါ မရှိသေးပါ။</div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="hidden">
+ <h3>👤 Profile</h3>
+ <div class="panel">
+  <p id="profileName">အသုံးပြုသူ</p>
+  <p class="muted">NI KO GAME ACCOUNT</p>
+  <button class="goldbtn" onclick="showTab('wallet')">
+   Wallet သို့သွားမယ်
+  </button>
+ </div>
+</section>
+
+</main>
+
+<nav class="nav">
+ <button class="active" onclick="showTab('home',this)">
+  <b>▣</b>ဆိုင်
+ </button>
+ <button onclick="showTab('wallet',this)">
+  <b>▱</b>Wallet
+ </button>
+ <button onclick="showTab('orders',this)">
+  <b>◇</b>Orders
+ </button>
+ <button onclick="showTab('profile',this)">
+  <b>♙</b>Profile
+ </button>
+</nav>
+
+<script>
+// TELEGRAM MINI APP
+const tg = window.Telegram?.WebApp;
+
+if(tg){
+ tg.ready();
+ tg.expand();
+
+ const user=tg.initDataUnsafe?.user;
+ if(user){
+  document.getElementById('profileName').textContent =
+   user.first_name + (user.username ? ' @'+user.username : '');
+ }
+}
+
+// PRODUCT LIST
+// ဈေးနှုန်းများကို လိုအပ်သလို ပြင်နိုင်သည်။
+const items=[
+ {name:"MLBB Weekly Pass",cat:"Games",price:8500},
+ {name:"MLBB Twilight Pass",cat:"Games",price:47800},
+ {name:"MLBB Weekly Elite",cat:"Games",price:4700},
+ {name:"MLBB Monthly Epic",cat:"Games",price:23300},
+ {name:"PUBG 60 UC",cat:"Games",price:5400},
+ {name:"PUBG 1800 UC",cat:"Games",price:132100},
+ {name:"PUBG 8100 UC",cat:"Games",price:527600},
+ {name:"MCGG Weekly",cat:"Games",price:9500},
+ {name:"MCGG Weekly Card Plus",cat:"Games",price:16000},
+ {name:"Telegram Premium 3 Months",cat:"Social",price:65500},
+ {name:"Telegram Premium 6 Months",cat:"Social",price:84500},
+ {name:"Telegram Premium 12 Months",cat:"Social",price:165000},
+ {name:"Telegram Stars 50",cat:"Social",price:4400},
+ {name:"TikTok Services",cat:"Services",price:6200}
+];
+
+let category="All";
+let balance=Number(localStorage.getItem("niko_balance")||0);
+let orders=JSON.parse(localStorage.getItem("niko_orders")||"[]");
+
+function money(n){
+ return Number(n).toLocaleString("en-US")+" MMK";
+}
+
+function updateBalance(){
+ document.getElementById("balance").textContent=money(balance);
+ document.getElementById("walletBalance").textContent=money(balance);
+}
+
+function setCat(cat,btn){
+ category=cat;
+ document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));
+ btn.classList.add("active");
+ renderProducts();
+}
+
+function renderProducts(){
+ const q=document.getElementById("search").value.toLowerCase();
+
+ const list=items.filter(p=>
+  (category==="All" || p.cat===category) &&
+  p.name.toLowerCase().includes(q)
+ );
+
+ document.getElementById("products").innerHTML=list.map((p,i)=>`
+  <button class="game" onclick="buy(${items.indexOf(p)})">
+   <div class="ico">🎮</div>
+   <strong>${p.name}</strong>
+   <small>${p.cat}</small>
+   <div class="price">${money(p.price)}</div>
+  </button>
+ `).join("") || "မတွေ့ပါ။";
+}
+
+// ORDER
+function buy(index){
+ const p=items[index];
+
+ const gameID=prompt(p.name+" အတွက် Game ID / Username ထည့်ပါ။");
+ if(!gameID)return;
+
+ let server="";
+ if(p.name.includes("MLBB")){
+  server=prompt("Server ID ထည့်ပါ။")||"";
+ }
+
+ const order={
+  name:p.name,
+  price:p.price,
+  gameID:gameID,
+  server:server,
+  date:new Date().toLocaleString()
+ };
+
+ orders.unshift(order);
+ localStorage.setItem("niko_orders",JSON.stringify(orders));
+
+ const message=
+  "NI KO GAME ACCOUNT ORDER\n"+
+  "Product: "+order.name+"\n"+
+  "Price: "+money(order.price)+"\n"+
+  "Game ID: "+order.gameID+"\n"+
+  "Server: "+order.server;
+
+ if(tg){
+  tg.sendData(JSON.stringify(order));
+  tg.showAlert("Order တင်ရန် ပို့ပြီးပါပြီ။");
+ }else{
+  alert(message+"\n\nဒီ Website Demo မှာ Order ကို ဖုန်းထဲတွင် သိမ်းထားပါတယ်။");
+ }
+
+}
+
+// TOP UP REQUEST
+function topup(){
+ const amount=Number(document.getElementById("amount").value);
+ const payer=document.getElementById("payer").value.trim();
+ const trx=document.getElementById("trx").value.trim();
+
+ if(amount<100 || !payer || !trx){
+  alert("အချက်အလက်အားလုံး ဖြည့်ပေးပါ။");
+  return;
+ }
+
+ const data={
+  type:"TOPUP",
+  amount:amount,
+  payer:payer,
+  trx:trx
+ };
+
+ if(tg){
+  tg.sendData(JSON.stringify(data));
+  tg.showAlert("ငွေဖြည့်တောင်းဆိုမှု ပို့ပြီးပါပြီ။");
+ }else{
+  alert("ငွေဖြည့်တောင်းဆိုမှု မှတ်တမ်းတင်ရန် Telegram Bot ချိတ်ဆက်ဖို့ လိုပါသေးတယ်။");
+ }
+}
+
+// NAVIGATION
+function showTab(id,btn){
+ ["home","wallet","orders","profile"].forEach(x=>{
+  document.getElementById(x).classList.toggle("hidden",x!==id);
+ });
+
+ document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));
+
+ if(btn)btn.classList.add("active");
+ else{
+  const index=["home","wallet","orders","profile"].indexOf(id);
+  document.querySelectorAll(".nav button")[index].classList.add("active");
+ }
+
+ if(id==="orders")renderOrders();
+ window.scrollTo(0,0);
+}
+
+function renderOrders(){
+ document.getElementById("orderList").innerHTML=orders.length
+ ? orders.map(o=>`
+  <div class="row">
+   <div>
+    <b>${o.name}</b>
+    <div class="muted">${o.date}</div>
+   </div>
+   <b style="color:#ffb52e">${money(o.price)}</b>
+  </div>
+ `).join("")
+ : "အော်ဒါ မရှိသေးပါ။";
+}
+
+updateBalance();
+renderProducts();
+</script>
+</body>
+</html>
