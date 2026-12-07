@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#210900">
+<title>NI KO GAME ACCOUNT</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#210900;--brown:#310d04;--brown2:#421407;--edge:#783414;--orange:#ff861b;--gold:#ffc45e;--cream:#fff8ef;--muted:#c7a894}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 28%,#6a260b 0,#381104 42%,#170601 100%);color:var(--cream);font-family:Arial,"Noto Sans Myanmar",sans-serif;padding-bottom:105px}
+header{height:112px;background:linear-gradient(100deg,#240800,#4b1607 55%,#260800);border-bottom:1px solid #7d3512;display:flex;align-items:center;justify-content:space-between;padding:12px 17px;position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}.logo{width:68px;height:62px;flex:none;border-radius:17px;border:2px solid #ffbd59;background:linear-gradient(145deg,#ffb64a,#c84c0a);display:grid;place-items:center;color:#2b0c03;font-weight:1000;font-size:27px;text-shadow:0 1px #ffd98d;box-shadow:0 0 22px #ff8a1e66}.brandname{font-size:22px;font-weight:1000;line-height:1.05;white-space:nowrap}.brandname em{display:block;color:#ffc05b;font-style:normal;font-size:10px;letter-spacing:2px;margin-top:5px}
+.wallet{display:flex;align-items:center;gap:9px;border:1px solid #a64b1d;border-radius:30px;background:#230800;padding:6px 7px 6px 13px;white-space:nowrap;font-weight:800}.plus{height:42px;width:42px;border:0;border-radius:15px;background:linear-gradient(#ffb64f,#ff7413);color:white;font-size:27px;font-weight:700}
+main{max-width:760px;margin:auto}.screen{padding:16px 15px}.hero{border:1px solid #75300f;background:linear-gradient(120deg,#421405,#220800);border-radius:18px;padding:15px;margin-bottom:18px;box-shadow:0 9px 22px #0005}.hero b{font-size:19px}.hero p{margin:5px 0 0;color:#d9b8a0;font-size:12px}
+.heading{font-size:19px;font-weight:900;margin:18px 1px 13px;letter-spacing:.3px}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.game{min-width:0;text-align:left;color:white;background:linear-gradient(160deg,#3b1509,#220902);border:1px solid #85401c;border-radius:23px;padding:10px;box-shadow:0 7px 16px #0005}
+.art{width:100%;aspect-ratio:1/1;border-radius:17px;overflow:hidden;display:grid;place-items:center;margin-bottom:10px;border:1px solid #98502b;background:radial-gradient(circle at 50% 30%,#e9a15b,#65200c 55%,#170704);position:relative}
+.art:before{content:"";position:absolute;width:70%;height:70%;border:2px solid #ffffff33;border-radius:50%;transform:rotate(30deg)}
+.art span{font-size:38px;font-weight:1000;color:#fff4d8;text-shadow:0 3px 10px #000;z-index:1}
+.game strong{display:block;font-size:13px;line-height:1.25;min-height:34px}.sold{font-size:11px;color:#c5a48e;margin:4px 0 9px}
+.cta{width:100%;border:0;border-radius:13px;background:linear-gradient(#ffc15b,#ff7713);color:#fff;font-weight:900;padding:10px 3px;font-size:13px;box-shadow:0 4px 12px #ff7c1b44}
+.search{width:100%;padding:13px 14px;margin:8px 0 12px;border:1px solid #7b3b1b;border-radius:14px;background:#260b04;color:white;font-size:14px;outline:none}
+.chips{display:flex;gap:8px;overflow:auto;padding:2px 0 10px;scrollbar-width:none}.chip{white-space:nowrap;border:1px solid #80401f;background:#321006;color:#f6d9c3;border-radius:25px;padding:9px 13px;font-size:12px}.chip.active{background:#ff861b;color:white;border-color:#ff861b;font-weight:900}
+.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.product{background:#fffdfa;color:#31405a;border-radius:12px;padding:8px 7px 10px;text-align:center;min-width:0;box-shadow:0 5px 12px #0005;border:1px solid #e9d7c5}
+.gift{display:block;text-align:right;font-size:9px;color:white;background:#18875c;padding:3px 5px;border-radius:5px;width:max-content;margin-left:auto}
+.gem{height:57px;display:grid;place-items:center}.gem svg{width:49px;height:49px;filter:drop-shadow(0 3px 3px #6677a0aa)}
+.product b{display:block;font-size:12px;line-height:1.25;min-height:30px}.price{font-size:13px;font-weight:900;margin-top:4px}.product button{margin-top:8px;width:100%;border:0;border-radius:8px;padding:7px 2px;background:linear-gradient(#ffb94d,#ff7512);color:white;font-weight:900;font-size:11px}
+.panel{background:linear-gradient(145deg,#3b160a,#230902);border:1px solid #743719;border-radius:18px;padding:16px;margin:12px 0}.muted{font-size:13px;color:#d0b09a;line-height:1.65}.field{width:100%;display:block;background:#1f0802;border:1px solid #7a3b1b;color:white;border-radius:12px;padding:13px;margin:8px 0 13px;font-size:14px}.gold{font-size:26px;font-weight:900;color:#ffc05b}.wide{width:100%;padding:13px;border:0;border-radius:12px;background:linear-gradient(#ffba4c,#ff7412);color:white;font-weight:900}
+.bottom{position:fixed;bottom:0;left:0;right:0;max-width:760px;margin:auto;z-index:20;display:flex;justify-content:space-around;align-items:center;background:linear-gradient(100deg,#280a03f5,#3b1207f5);border:1px solid #7b3a1b;border-radius:28px 28px 0 0;padding:8px 3px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 22px #0008}
+.bottom button{border:0;background:none;color:#c7a997;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;min-width:53px}.bottom .ico{font-size:22px;line-height:1}.bottom button.active{color:#fff}.bottom button.active .ico{background:linear-gradient(#ffb84e,#ff7411);padding:8px 17px;border-radius:14px;box-shadow:0 0 15px #ff811b66}
+.hidden{display:none!important}.empty{text-align:center;padding:26px 8px;color:#d2b19a}.order{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #71391e}
+@media(max-width:380px){header{padding:10px}.logo{width:55px;height:53px}.brandname{font-size:18px}.wallet{font-size:12px;padding-left:9px}.plus{width:37px;height:37px}.games{gap:7px}.game{padding:7px}.game strong{font-size:11px}.products{gap:7px}.product{padding:7px 4px}.product b{font-size:11px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">NK</div><div class="brandname">NI KO GAME<em>ACCOUNT · GAME SHOP</em></div></div>
+ <div class="wallet"><span id="headBalance">0 ကျပ်</span><button class="plus" onclick="go('wallet')">+</button></div>
+</header>
+<main>
+<section id="home" class="screen">
+ <div class="hero"><b>NI KO GAME ACCOUNT</b><p>Game Diamond & Digital Top-up — 24/7 ဝန်ဆောင်မှု</p></div>
+ <div class="heading">▣ OUR PRODUCTS</div><div class="games" id="gameCards"></div>
+</section>
+<section id="recharge" class="screen hidden">
+ <div class="heading">RECHARGE / ငွေဖြည့်</div>
+ <div class="chips" id="regions">
+  <button class="chip active" onclick="regionSet('Global',this)">Global</button><button class="chip" onclick="regionSet('Philippines',this)">🇵🇭 Philippines</button><button class="chip" onclick="regionSet('Singapore',this)">🇸🇬 Singapore</button><button class="chip" onclick="regionSet('Russia',this)">🇷🇺 Russia</button><button class="chip" onclick="regionSet('Indonesia',this)">🇮🇩 Indonesia</button>
+ </div>
+ <div class="chips" id="gameChips"></div>
+ <input class="search" id="search" placeholder="Package ရှာရန်..." oninput="renderPacks()">
+ <div class="products" id="packGrid"></div>
+</section>
+<section id="orders" class="screen hidden"><div class="heading">MY ORDERS</div><div class="panel" id="orderList"><div class="empty">အော်ဒါ မရှိသေးပါ။</div></div></section>
+<section id="topusers" class="screen hidden"><div class="heading">TOP USERS</div><div class="panel"><div class="empty">Top Buyers စာရင်းကို Admin Backend ချိတ်ဆက်ပြီးမှ ပြသနိုင်ပါမယ်။</div></div></section>
+<section id="profile" class="screen hidden"><div class="heading">PROFILE</div><div class="panel"><b id="userName">NI KO Customer</b><p class="muted">NI KO GAME ACCOUNT Member</p><div class="gold" id="profileBalance">0 ကျပ်</div></div></section>
+<section id="wallet" class="screen hidden"><div class="heading">WALLET RECHARGE</div><div class="panel"><div class="muted">Wallet လက်ကျန်</div><div class="gold" id="walletBalance">0 ကျပ်</div><p class="muted">ငွေလွှဲပြီးနောက် Admin အတည်ပြုရန် တောင်းဆိုပါ။</p><label class="muted">ပမာဏ (MMK)</label><input class="field" id="amount" type="number" placeholder="5000"><label class="muted">ငွေလွှဲသူအမည်</label><input class="field" id="payer" placeholder="အမည်"><label class="muted">Transaction ID</label><input class="field" id="trx" placeholder="ငွေလွှဲအမှတ်"><button class="wide" onclick="topup()">တောင်းဆိုမယ်</button></div></section>
+<section id="checkout" class="screen hidden"><div class="heading">ORDER DETAILS</div><div class="panel" id="selectedInfo"></div><div class="panel"><label class="muted">Game ID / Player ID</label><input class="field" id="player" placeholder="Player ID"><label class="muted">Server ID</label><input class="field" id="server" placeholder="Server ID (လိုအပ်ပါက)"><label class="muted">Telegram Username</label><input class="field" id="username" placeholder="@username (လိုအပ်ပါက)"><button class="wide" onclick="placeOrder()">ORDER တင်မယ်</button></div></section>
+</main>
+<nav class="bottom">
+ <button class="active" onclick="go('home',this)"><span class="ico">⌂</span>Home</button>
+ <button onclick="go('orders',this)"><span class="ico">♧</span>Order</button>
+ <button onclick="go('recharge',this)"><span class="ico">▤</span>Recharge</button>
+ <button onclick="go('topusers',this)"><span class="ico">♙</span>Top Users</button>
+ <button onclick="go('profile',this)"><span class="ico">♙</span>Profile</button>
+</nav>
+<script>
+const tg=window.Telegram?.WebApp;if(tg){tg.ready();tg.expand();const u=tg.initDataUnsafe?.user;if(u)document.getElementById('userName').textContent=(u.first_name||'Customer')+(u.username?' @'+u.username:'')}
+const games=[['Game Account','AC','Accounts'],['Mobile Legend','ML','10K+ Sold'],['PUBG','P','10K+ Sold'],['Magicchess Gogo','MC','10K+ Sold'],['Honor Of Kings','HK','10K+ Sold'],['Where Winds Meet','WW','10K+ Sold'],['Free Fire','FF','10K+ Sold'],['Telegram Premium','TG','Digital Service'],['TikTok Services','TT','Digital Service']];
+const packs={
+ ML:[['Weekly Pass',8250],['Twilight Pass',46300],['Weekly Elite Pack',4500],['Monthly Epic Pack',22600],['50+50 အပို',4500],['150+150 အပို',13500],['250+250 အပို',21700],['500+500 အပို',44400],['14 💎',1500],['22 💎',2200],['86 💎',5500],['172 💎',10900],['257 💎',16200],['706 💎',44000]],
+ P:[['60 UC',5400],['120 UC',10800],['180 UC',16200],['325 UC',27800],['660 UC',55400],['1800 UC',132100],['3850 UC',264000],['8100 UC',527600]],
+ MC:[['Weekly',9500],['Weekly Card Plus',16000]],HK:[['Token Pack',8500]],WW:[['Starter Pack',5000]],FF:[['100 Diamonds',3500],['310 Diamonds',9500]],TG:[['Premium 3 Months',65500],['Premium 6 Months',84500],['Premium 12 Months',165000],['Stars 50',4400],['Stars 100',8800]],TT:[['TikTok Promote',6200]],AC:[['Game Account Service',1000]]
+};
+let active='ML',region='Global',chosen=null,orders=JSON.parse(localStorage.getItem('niko_orders')||'[]');
+const fmt=n=>Number(n).toLocaleString('en-US')+' ကျပ်';
+function drawGames(){document.getElementById('gameCards').innerHTML=games.map(g=>`<button class="game" onclick="openGame('${g[1]}')"><div class="art"><span>${g[1]}</span></div><strong>${g[0]}</strong><div class="sold">${g[2]}</div><button class="cta" onclick="event.stopPropagation();openGame('${g[1]}')">${g[1]==='AC'?'ကြည့်ရန်':'TOP UP'}</button></button>`).join('')}
+function openGame(k){active=k;go('recharge');drawGameChips();renderPacks()}
+function drawGameChips(){document.getElementById('gameChips').innerHTML=games.map(g=>`<button class="chip ${active===g[1]?'active':''}" onclick="active='${g[1]}';drawGameChips();renderPacks()">${g[0]}</button>`).join('')}
+function regionSet(r,b){region=r;document.querySelectorAll('#regions .chip').forEach(x=>x.classList.remove('active'));b.classList.add('active')}
+function diamond(){return `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dffaff"/><stop offset=".45" stop-color="#48c5f5"/><stop offset="1" stop-color="#1765ba"/></linearGradient></defs><path d="M16 8h32l12 15-28 34L2 23z" fill="url(#dg)" stroke="#d4f8ff" stroke-width="2"/><path d="M16 8l16 49L2 23m46-15L32 57l28-34M2 23h58" fill="none" stroke="#e8fbff" stroke-width="2"/></svg>`}
+function renderPacks(){let q=document.getElementById('search').value.toLowerCase(),arr=packs[active]||[];document.getElementById('packGrid').innerHTML=arr.filter(p=>p[0].toLowerCase().includes(q)).map((p,i)=>`<div class="product"><span class="gift">🎁 မေတ္တာလက်ဆောင်</span><div class="gem">${diamond()}</div><b>${p[0]}</b><div class="price">${fmt(p[1])}</div><button onclick="selectPack(${i})">ရွေးမယ်</button></div>`).join('')||'<div class="empty">Package မရှိသေးပါ။</div>'}
+function selectPack(i){let p=packs[active][i];chosen={game:games.find(g=>g[1]===active)[0],package:p[0],price:p[1],region};document.getElementById('selectedInfo').innerHTML=`<b>${chosen.game} · ${chosen.package}</b><p class="muted">${region}</p><div class="gold">${fmt(chosen.price)}</div>`;go('checkout')}
+function placeOrder(){let id=document.getElementById('player').value.trim(),server=document.getElementById('server').value.trim(),username=document.getElementById('username').value.trim();if(!id&&!username){alert('Game ID သို့မဟုတ် Username ဖြည့်ပါ။');return}let o={...chosen,id,server,username,date:new Date().toLocaleString(),status:'Pending'};orders.unshift(o);localStorage.setItem('niko_orders',JSON.stringify(orders));if(tg){tg.sendData(JSON.stringify({type:'ORDER',...o}));tg.showAlert('Order တင်ပြီးပါပြီ။')}else alert('Demo အော်ဒါကို ဖုန်း Browser ထဲတွင် သိမ်းထားသည်။ Admin သို့ အမှန်တကယ်ပို့ရန် Bot Backend လိုအပ်သည်။');go('orders')}
+function topup(){let a=Number(document.getElementById('amount').value),p=document.getElementById('payer').value.trim(),t=document.getElementById('trx').value.trim();if(a<100||!p||!t){alert('အချက်အလက်အားလုံးဖြည့်ပါ။');return}let d={type:'TOPUP',amount:a,payer:p,trx:t};if(tg){tg.sendData(JSON.stringify(d));tg.showAlert('ငွေဖြည့်တောင်းဆိုမှု ပို့ပြီးပါပြီ။')}else alert('ငွေဖြည့်အတည်ပြုရန် Admin Backend ချိတ်ဆက်ရန် လိုအပ်သည်။')}
+function go(id,b){['home','recharge','orders','topusers','profile','wallet','checkout'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('.bottom button').forEach(x=>x.classList.remove('active'));if(b)b.classList.add('active');else{let m={home:0,orders:1,recharge:2,topusers:3,profile:4};if(m[id]!==undefined)document.querySelectorAll('.bottom button')[m[id]].classList.add('active')}if(id==='orders')drawOrders();window.scrollTo(0,0)}
+function drawOrders(){document.getElementById('orderList').innerHTML=orders.length?orders.map(o=>`<div class="order"><div><b>${o.game} · ${o.package}</b><div class="muted">${o.date} · ${o.status}</div><div class="muted">ID: ${o.id||o.username||'-'}</div></div><b style="color:#ffc05b">${fmt(o.price)}</b></div>`).join(''):'<div class="empty">အော်ဒါ မရှိသေးပါ။</div>'}
+drawGames();drawGameChips();renderPacks();
+</script>
+</body>
+</html>
